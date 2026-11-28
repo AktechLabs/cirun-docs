@@ -103,7 +103,7 @@ $section-icons: (
       font-weight: 400;
       font-size: 0.9rem;
       line-height: 1.4;
-      padding: 0.4rem 0.75rem;
+      padding: 0.4rem 0.75rem 0.4rem 1rem;
     }
   }
 
@@ -111,7 +111,7 @@ $section-icons: (
   .menu__caret {
     border-radius: 6px;
     text-decoration: none;
-    padding: 0.45rem 0.75rem;
+    padding: 0.45rem 0.75rem 0.45rem 1rem;
     transition: background-color 0.12s ease, color 0.12s ease;
   }
 
