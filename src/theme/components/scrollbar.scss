@@ -4,8 +4,7 @@
 
 /* Firefox */
 * {
-  scrollbar-color: var(--ifm-color-primary-lightest)
-    var(--ifm-color-primary-darkest);
+  scrollbar-color: var(--cirun-gray-300) transparent;
   scrollbar-width: thin;
 }
 
@@ -16,14 +15,24 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ifm-color-primary-darkest) !important;
+  background: transparent !important;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 0 !important;
-  background: var(--ifm-color-primary-lightest) !important;
+  background: var(--cirun-gray-300) !important;
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--ifm-color-primary-dark) !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] {
+  * {
+    scrollbar-color: var(--cirun-gray-700) transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--cirun-gray-700) !important;
+  }
 }

@@ -1,10 +1,35 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 // @ts-check
 
-// https://github.com/FormidableLabs/prism-react-renderer
-const { themes: prismThemes } = require("prism-react-renderer");
-const lightCodeTheme = prismThemes.nightOwlLight;
-const darkCodeTheme = prismThemes.nightOwl;
+// Catppuccin code themes: Latte (light) and Mocha (dark).
+// Palette: https://github.com/catppuccin/palette (MIT)
+const catppuccin = (c) => ({
+  plain: { color: c.text, backgroundColor: c.base },
+  styles: [
+    { types: ["comment", "prolog", "doctype", "cdata"], style: { color: c.overlay2, fontStyle: "italic" } },
+    { types: ["punctuation"], style: { color: c.overlay2 } },
+    { types: ["keyword", "selector"], style: { color: c.mauve } },
+    { types: ["string", "char", "attr-value", "inserted", "scalar"], style: { color: c.green } },
+    { types: ["number", "boolean", "constant", "null", "symbol", "important"], style: { color: c.peach } },
+    { types: ["function", "function-variable"], style: { color: c.blue } },
+    { types: ["class-name", "builtin", "namespace"], style: { color: c.yellow } },
+    { types: ["key", "atrule", "property", "attr-name", "tag"], style: { color: c.blue } },
+    { types: ["operator", "url"], style: { color: c.sky } },
+    { types: ["variable", "parameter"], style: { color: c.red } },
+    { types: ["regex"], style: { color: c.pink } },
+    { types: ["deleted"], style: { color: c.red } },
+  ],
+});
+const lightCodeTheme = catppuccin({
+  base: "#eff1f5", text: "#4c4f69", overlay2: "#7c7f93", mauve: "#8839ef",
+  green: "#40a02b", peach: "#fe640b", blue: "#1e66f5", yellow: "#df8e1d",
+  sky: "#04a5e5", red: "#d20f39", pink: "#ea76cb",
+});
+const darkCodeTheme = catppuccin({
+  base: "#1e1e2e", text: "#cdd6f4", overlay2: "#9399b2", mauve: "#cba6f7",
+  green: "#a6e3a1", peach: "#fab387", blue: "#89b4fa", yellow: "#f9e2af",
+  sky: "#89dceb", red: "#f38ba8", pink: "#f5c2e7",
+});
 
 // Adding reusable information
 const githubOrgUrl = "https://github.com/AktechLabs";
@@ -119,8 +144,8 @@ const config = {
         },
       },
       colorMode: {
-        defaultMode: "dark",
-        disableSwitch: true,
+        defaultMode: "light",
+        disableSwitch: false,
         respectPrefersColorScheme: false,
       },
       navbar: {

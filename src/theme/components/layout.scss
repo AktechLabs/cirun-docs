@@ -19,11 +19,8 @@ button.collapseSidebarButton_node_modules-\@docusaurus-theme-classic-lib-theme-D
 @media (min-width: 997px) {
   .theme-doc-sidebar-container {
     width: var(--doc-sidebar-width, 280px) !important;
-    border-right: 1px solid var(--ifm-color-emphasis-200);
-  }
-
-  [data-theme="dark"] .theme-doc-sidebar-container {
-    border-right-color: rgba(255, 255, 255, 0.06);
+    border-right: 1px solid var(--cirun-border);
+    background-color: var(--cirun-frame-bg);
   }
 }
 
@@ -165,12 +162,8 @@ article table {
 // Subtle horizontal rule between sections
 article hr {
   border: 0;
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid var(--cirun-border);
   margin: 2.5rem 0;
-}
-
-[data-theme="dark"] article hr {
-  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 // Hide doc pagination (Previous / Next page links at bottom of doc)

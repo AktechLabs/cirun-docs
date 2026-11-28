@@ -11,11 +11,82 @@
 // Section heading (top-level category label like "Reference", "Cloud")
 .menu > .menu__list > .menu__list-item > .menu__link,
 .menu > .menu__list > .menu__list-item > .menu__list-item-collapsible > .menu__link {
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 500;
+  font-size: 0.9rem;
   color: var(--ifm-color-content);
   text-transform: none;
   letter-spacing: 0;
+}
+
+// Top-level page links (not category headings) read as regular items
+.menu > .menu__list > .menu__list-item > .menu__link:not(.menu__link--sublist) {
+  font-weight: 400;
+  color: var(--ifm-menu-color);
+}
+
+// ------------------------------------------------------------------------------
+// Sections (top-level categories with `sidebar-section`, see sidebars.js):
+// a static heading with an icon, items listed flush underneath.
+// ------------------------------------------------------------------------------
+
+// Lucide icons (ISC license), drawn through a mask so they take the text color.
+$section-icons: (
+  rocket: "<path d='M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z'/><path d='m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z'/><path d='M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0'/><path d='M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'/>",
+  book: "<path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/>",
+  cloud: "<path d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/>",
+  database: "<ellipse cx='12' cy='5' rx='9' ry='3'/><path d='M3 5V19A9 3 0 0 0 21 19V5'/><path d='M3 12A9 3 0 0 0 21 12'/>",
+  server: "<rect width='20' height='8' x='2' y='2' rx='2' ry='2'/><rect width='20' height='8' x='2' y='14' rx='2' ry='2'/><line x1='6' x2='6.01' y1='6' y2='6'/><line x1='6' x2='6.01' y1='18' y2='18'/>",
+  shield: "<path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-.86c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'/>",
+);
+
+.menu > .menu__list > .sidebar-section {
+  margin-top: 1.5rem;
+
+  &:first-child {
+    margin-top: 0.25rem;
+  }
+
+  > .menu__link,
+  > .menu__list-item-collapsible > .menu__link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--ifm-color-content);
+    cursor: default;
+    pointer-events: none;
+    background: none;
+    box-shadow: none;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      background-color: currentColor;
+      mask: var(--section-icon) center / contain no-repeat;
+      -webkit-mask: var(--section-icon) center / contain no-repeat;
+    }
+  }
+
+  > .menu__list-item-collapsible {
+    background: none;
+  }
+
+  // Items sit flush under the heading, no indent guide.
+  > .menu__list {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    margin-top: 0.15rem;
+  }
+
+  @each $name, $paths in $section-icons {
+    &.sidebar-section--#{$name} {
+      --section-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>#{$paths}</svg>");
+    }
+  }
 }
 
 .menu__list {
@@ -25,7 +96,7 @@
   .menu__list {
     margin-left: 0.75rem;
     padding-left: 0.75rem;
-    border-left: 1px solid var(--ifm-color-emphasis-200);
+    border-left: 1px solid var(--cirun-border);
 
     .menu__link {
       color: var(--ifm-menu-color);
@@ -47,9 +118,9 @@
   // Active item — rounded pill bg + accent text + thin left accent bar
   .menu__link--active,
   .menu__link--active:not(.menu__link--sublist) {
-    background-color: var(--ifm-color-emphasis-100);
+    background-color: var(--cirun-active-fill);
     color: var(--ifm-color-primary);
-    font-weight: 600;
+    font-weight: 500;
     box-shadow: inset 2px 0 0 var(--ifm-color-primary);
     border-left: none;
   }
@@ -62,19 +133,15 @@
 }
 
 [data-theme="dark"] {
-  .menu__list .menu__list {
-    border-left-color: var(--cirun-blue-gray-2);
-  }
-
   .menu__link,
   .menu__caret {
     color: var(--ifm-menu-color);
   }
 
   .menu__link:hover {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: var(--cirun-hover-fill);
     text-decoration: none;
-    color: var(--cirun-blue-gray-11);
+    color: var(--cirun-gray-50);
   }
 
   .menu__link--active,
@@ -118,17 +185,19 @@
   background-color: var(--ifm-color-emphasis-100);
   border-left: none !important;
   padding-left: 0.6rem;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 
 [data-theme="dark"] {
   .table-of-contents__link {
-    color: var(--cirun-blue-gray-8);
+    color: var(--cirun-gray-400);
+    text-decoration: none; // beat `[data-theme="dark"] a` underline
 
     &:hover {
-      color: var(--cirun-blue-gray-11);
-      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--cirun-gray-50);
+      background-color: var(--cirun-hover-fill);
+      text-decoration: none;
     }
   }
 

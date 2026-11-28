@@ -34,7 +34,7 @@
   }
 
   blockquote {
-    background-color: var(--cirun-blue-gray-11);
+    background-color: var(--cirun-gray-50);
     border-color: var(--accent-cirun);
     font-weight: 500;
     padding: 10px;
@@ -45,7 +45,7 @@
 
     // assigning colour otherwise it is too dark
     code {
-      background-color: var(--cirun-blue-gray-10);
+      background-color: var(--cirun-gray-200);
       color: var(--ifm-color-black);
     }
   }
@@ -55,7 +55,7 @@
   }
 
   pre code {
-    border: 1px solid rgba(97, 41, 114, 0.1);
+    border: 0;
     border-radius: var(--global-border-radius);
     padding: 20px;
   }
@@ -81,7 +81,8 @@
 }
 
 div[class^="codeBlockTitle"] {
-  background-color: var(--cirun-blue-gray-10);
+  background-color: var(--cirun-code-bg);
+  border-bottom: 1px solid var(--cirun-border) !important;
   font-family: var(--global-block-family-code);
   color: var(--ifm-color-content);
 }
@@ -100,15 +101,6 @@ div[class^="codeBlockTitle"] {
     code {
       color: var(--cirun-code-color-dark);
     }
-
-    pre code {
-      background-color: var(--ifm-color-black-lighter);
-    }
-  }
-
-  div[class^="codeBlockTitle"] {
-    background-color: var(--ifm-color-black-light);
-    color: var(--ifm-color-content);
   }
 }
 

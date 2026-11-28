@@ -2,7 +2,7 @@
 
 // Bricolage Grotesque (variable: weight 200–800, opsz 12–96, width 75–100)
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;500;600;700&display=swap");
 
 :root {
   // cirun colours definition - the base colour is denoted by the `5` number i.e. --cirun-teal-5
@@ -32,18 +32,18 @@
   --cirun-lilac-10: #f2d2fe;
   --cirun-lilac-11: #fbf0ff;
 
-  --cirun-blue-gray-0: #0e0e11;
-  --cirun-blue-gray-1: #21222a;
-  --cirun-blue-gray-2: #343544;
-  --cirun-blue-gray-3: #484a5e;
-  --cirun-blue-gray-4: #5c5f78;
-  --cirun-blue-gray-5: #717490;
-  --cirun-blue-gray-6: #8789a6;
-  --cirun-blue-gray-7: #9c9eba;
-  --cirun-blue-gray-8: #b1b3cb;
-  --cirun-blue-gray-9: #c6c8db;
-  --cirun-blue-gray-10: #dcdce9;
-  --cirun-blue-gray-11: #f1f1f6;
+  // Neutral gray scale (no blue tint)
+  --cirun-gray-50: #f2f2f2;
+  --cirun-gray-100: #eeeeee;
+  --cirun-gray-200: #dedede;
+  --cirun-gray-300: #cecece;
+  --cirun-gray-400: #9e9e9e;
+  --cirun-gray-500: #6f6f6f;
+  --cirun-gray-600: #4f4f4f;
+  --cirun-gray-700: #3e3e3e;
+  --cirun-gray-800: #252525;
+  --cirun-gray-900: #161616;
+  --cirun-gray-950: #0a0a0a;
 
   --cirun-magenta-0: #180b18;
   --cirun-magenta-1: #37163b;
@@ -108,9 +108,9 @@
   // Primitive Colors - default from infima replaced with cirun's colours
   // ==============================================================================
 
-  --ifm-color-black: var(--cirun-blue-gray-0);
-  --ifm-color-black-light: var(--cirun-blue-gray-1);
-  --ifm-color-black-lighter: var(--cirun-blue-gray-2);
+  --ifm-color-black: #09090b;
+  --ifm-color-black-light: var(--cirun-gray-900);
+  --ifm-color-black-lighter: var(--cirun-gray-800);
 
   // Primary alias mapping (kept under purple-* names to avoid breaking
   // existing references; values now point at cirun blue)
@@ -122,13 +122,13 @@
   --ifm-color-purple-darker: var(--cirun-blue-5);
   --ifm-color-purple-darkest: var(--cirun-blue-4);
 
-  --ifm-color-white: var(--cirun-blue-gray-11);
-  --ifm-color-white-dark: var(--cirun-blue-gray-10);
-  --ifm-color-white-darker: var(--cirun-blue-gray-9);
-  --ifm-color-white-darkest: var(--cirun-blue-gray-8);
+  --ifm-color-white: #ffffff;
+  --ifm-color-white-dark: var(--cirun-gray-200);
+  --ifm-color-white-darker: var(--cirun-gray-300);
+  --ifm-color-white-darkest: var(--cirun-gray-400);
 
-  --ifm-color-gray-darkest: var(--cirun-blue-gray-4);
-  --ifm-color-gray-dark: var(--cirun-blue-gray-5);
+  --ifm-color-gray-darkest: var(--cirun-gray-600);
+  --ifm-color-gray-dark: var(--cirun-gray-500);
 
   // Colours to define state
   --ifm-color-green: var(--cirun-teal-5);
@@ -140,28 +140,48 @@
   --ifm-color-purple-opacity-50: rgba(120, 52, 214, 0.5);
   --ifm-color-green-opacity-50: rgba(29, 187, 199, 0.5);
   --ifm-color-red-opacity-50: rgba(230, 15, 102, 0.5);
-  --ifm-hover-overlay: rgba(113, 116, 144, 0.13); // made from gray-5
+  --ifm-hover-overlay: rgba(10, 10, 10, 0.04);
+
+  // ==============================================================================
+  // Surfaces (light). Frame = navbar, sidebar, footer; content = main column.
+  // ==============================================================================
+  --cirun-frame-bg: #f7f7f7; // rgba(10, 10, 10, 0.03) over white
+  --cirun-content-bg: #ffffff;
+  --cirun-code-bg: #eff1f5; // Catppuccin Latte base
+  --cirun-border: var(--cirun-gray-100);
+  --cirun-hover-fill: rgba(10, 10, 10, 0.04);
+  --cirun-active-fill: rgba(74, 94, 195, 0.08);
+  --cirun-elevated-bg: #ffffff; // dropdowns, search suggestions
+
+  --ifm-background-color: var(--cirun-content-bg);
+  --ifm-background-surface-color: var(--cirun-frame-bg);
+  --ifm-color-emphasis-100: var(--cirun-hover-fill);
+  --ifm-color-emphasis-200: var(--cirun-border);
+  --ifm-toc-border-color: var(--cirun-border);
+  --ifm-hr-background-color: var(--cirun-border);
+  --ifm-table-border-color: var(--cirun-border);
+  --ifm-code-background: var(--cirun-code-bg);
 
   // ==============================================================================
   // Typography
   // ==============================================================================
   --global-font-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --global-heading-family: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --global-block-family-code: "Fira Code", ui-monospace, "SF Mono", Menlo, monospace;
+  --global-block-family-code: "Cascadia Code", ui-monospace, "SF Mono", Menlo, monospace;
   font-feature-settings: normal;
 
   --ifm-code-font-size: 100%;
   --ifm-h4-font-size: 1.3rem;
 
   /* Base. */
-  --heading-color: var(--cirun-blue-gray-3);
-  --ifm-color-content: var(--cirun-blue-gray-0);
+  --heading-color: var(--cirun-gray-900);
+  --ifm-color-content: var(--cirun-gray-950);
   --ifm-color-content-inverse: var(--ifm-color-white);
-  --ifm-color-content-secondary: var(--cirun-blue-gray-4);
-  --ifm-menu-color: var(--cirun-blue-gray-4);
+  --ifm-color-content-secondary: var(--cirun-gray-500);
+  --ifm-menu-color: var(--cirun-gray-600);
 
   // inline code colours
-  --cirun-code-color: var(--cirun-blue-7);
+  --cirun-code-color: var(--cirun-blue-6); // 5.7:1 on white (blue-7 is 4.2:1)
   --cirun-code-color-dark: var(--cirun-indigo-9);
 
   // ==============================================================================
@@ -169,7 +189,8 @@
   // ==============================================================================
 
   // Primary color - currently using cirun-purple
-  --ifm-color-primary: var(--ifm-color-purple);
+  // Light mode uses blue-6 (#4a5ec3, 5.7:1 on white); brand blue-7 is 4.2:1, below AA.
+  --ifm-color-primary: var(--ifm-color-purple-dark);
   --ifm-color-primary-dark: var(--ifm-color-purple-dark);
   --ifm-color-primary-darker: var(--ifm-color-purple-darker);
   --ifm-color-primary-darkest: var(--ifm-color-purple-darkest);
@@ -203,12 +224,12 @@
   --ifm-admonition-color-error: var(--cirun-coral-5);
 
   // Navbar
-  --ifm-navbar-background-color: var(--ifm-color-black);
+  --ifm-navbar-background-color: var(--cirun-frame-bg);
   --ifm-navbar-height: 72px;
   --ifm-navbar-item-padding-horizontal: 16px;
   --ifm-navbar-padding-horizontal: 24px;
-  --ifm-dropdown-background-color: var(--ifm-color-on-background-2);
-  --ifm-dropdown-hover-background-color: var(--ifm-color-on-background-3);
+  --ifm-dropdown-background-color: var(--cirun-elevated-bg);
+  --ifm-dropdown-hover-background-color: var(--cirun-hover-fill);
 
   --ifm-global-radius: 8px;
 
@@ -224,10 +245,32 @@
 
 html[data-theme="dark"] {
   --ifm-color-on-primary: var(--ifm-color-black);
+  --ifm-color-primary: var(--ifm-color-purple); // brand blue-7, 4.7:1 on #09090b
+
+  // Surfaces (dark)
+  --cirun-frame-bg: #09090b;
+  --cirun-content-bg: #09090b;
+  --cirun-code-bg: #1e1e2e; // Catppuccin Mocha base
+  --cirun-border: rgba(255, 255, 255, 0.1);
+  --cirun-hover-fill: rgba(255, 255, 255, 0.05);
+  --cirun-active-fill: rgba(94, 114, 228, 0.14);
+  --cirun-elevated-bg: var(--cirun-gray-900);
+  // Re-declared here: Infima's own [data-theme="dark"] block sets these directly.
+  --ifm-background-color: var(--cirun-content-bg);
+  --ifm-background-surface-color: var(--cirun-frame-bg);
+  --ifm-navbar-background-color: var(--cirun-frame-bg);
+  --ifm-dropdown-background-color: var(--cirun-elevated-bg);
+  --ifm-toc-border-color: var(--cirun-border);
+  --ifm-hr-background-color: var(--cirun-border);
+  --ifm-table-border-color: var(--cirun-border);
+  --ifm-code-background: var(--cirun-code-bg);
+  --ifm-color-emphasis-100: var(--cirun-hover-fill);
+  --ifm-color-emphasis-200: var(--cirun-border);
+  --heading-color: var(--cirun-gray-50);
 
   /* Base */
-  --ifm-color-content: var(--ifm-color-white);
-  --ifm-color-content-secondary: var(--ifm-color-white-dark);
+  --ifm-color-content: var(--cirun-gray-50);
+  --ifm-color-content-secondary: var(--cirun-gray-400);
 
   // Background
   --ifm-color-background: var(--ifm-color-black);
@@ -236,14 +279,11 @@ html[data-theme="dark"] {
   // --ifm-color-on-background: var(--ifm-color-white);
   // --ifm-color-on-background-2: var(--ifm-color-purple-lighter);
   // --ifm-color-on-background-3: var(--ifm-color-purple-light);
-  --ifm-hover-overlay: rgba(241, 241, 246, 0.06);
+  --ifm-hover-overlay: var(--cirun-hover-fill);
 
   // Surface
   --ifm-color-surface: var(--ifm-color-gray-darkest);
-  --ifm-color-surface-transparent: rgba(38,
-      38,
-      48,
-      0);
+  --ifm-color-surface-transparent: rgba(37, 37, 37, 0);
   /* https://stackoverflow.com/questions/15597167/css3-opacity-gradient */
   --ifm-color-surface-2: var(--ifm-color-gray-dark);
   --ifm-color-on-surface: var(--ifm-color-white);
@@ -259,7 +299,7 @@ html[data-theme="dark"] {
   --ifm-color-on-error: var(--ifm-color-black);
 
   // menu
-  --ifm-menu-color: var(--cirun-blue-gray-9);
+  --ifm-menu-color: var(--cirun-gray-300);
 
   // Admonition
   --ifm-admonition-background-color: rgba(94, 114, 228, 0.12);

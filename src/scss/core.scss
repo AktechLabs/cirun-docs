@@ -45,7 +45,7 @@ body {
   h4,
   h5,
   h6 {
-    color: var(--cirun-blue-gray-11);
+    color: var(--cirun-gray-50);
   }
 }
 
@@ -158,13 +158,13 @@ a {
 }
 
 .cardContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocCard-styles-module:hover {
-  border: 1px solid var(--cirun-blue-gray-9) !important;
+  border: 1px solid var(--cirun-gray-300) !important;
   border-bottom: 3px solid var(--accent-cirun) !important;
   box-shadow: 0 3px 6px 0 rgba(97, 34, 169, 0.2);
 }
 
 .cardContainer_woeA:hover {
-  border: 1px solid var(--cirun-blue-gray-9) !important;
+  border: 1px solid var(--cirun-gray-300) !important;
   border-bottom: 3px solid var(--accent-cirun) !important;
   box-shadow: 0 3px 6px 0 rgba(97, 31, 145, 0.2);
 }

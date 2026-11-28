@@ -23,17 +23,9 @@
 // fixed-position descendants, which traps the mobile sidebar drawer at navbar
 // height and breaks the burger menu.
 .navbar {
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  border-bottom: 1px solid var(--cirun-border);
   box-shadow: none;
-  background-color: rgba(255, 255, 255, 0.92);
-}
-
-// In dark mode the navbar matches the dark page bg
-[data-theme="dark"] .navbar,
-.navbar--dark {
-  background-color: rgba(11, 11, 20, 0.78);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: none;
+  background-color: var(--cirun-frame-bg);
 }
 
 // Light-mode brand title color (was forced #fff in dark navbar default)
@@ -42,7 +34,7 @@
 }
 
 [data-theme="dark"] .navbar__brand .navbar__title {
-  color: var(--cirun-blue-gray-11) !important;
+  color: var(--cirun-gray-50) !important;
 }
 
 // Light-mode nav links
@@ -51,7 +43,7 @@
 }
 
 [data-theme="dark"] .navbar__link {
-  color: var(--cirun-blue-gray-11);
+  color: var(--cirun-gray-50);
 }
 
 .navbar__link {
@@ -73,7 +65,7 @@
 
 [data-theme="dark"] {
   .navbar__link {
-    color: var(--cirun-blue-gray-9);
+    color: var(--cirun-gray-300);
     text-decoration: none;
 
     &:hover {
@@ -91,28 +83,38 @@
   }
 }
 
-.navbar__search-input {
-  // display: none !important;
+.dropdown__menu {
+  background-color: var(--ifm-dropdown-background-color);
+  border: 1px solid var(--cirun-border);
 }
 
-.dropdown__menu,
-[data-theme="dark"] .dropdown__menu {
-  background-color: var(--ifm-color-on-background-2);
-}
-
-.dropdown__link,
-[data-theme="dark"] .dropdown__link {
+.dropdown__link {
   text-decoration: none;
-  color: var(--cirun-blue-gray-11);
+  color: var(--ifm-color-content);
   &--active,
   &--active:hover {
-    --ifm-dropdown-link-color: var(--ifm-link-color);
-    color: var(--cirun-links-dark);
+    color: var(--ifm-color-primary);
   }
   &:hover {
     background-color: var(--ifm-dropdown-hover-background-color);
-    color: var(--cirun-blue-gray-11);
+    color: var(--ifm-color-content);
     text-decoration: none;
+  }
+}
+
+[data-theme="dark"] .dropdown__link--active,
+[data-theme="dark"] .dropdown__link--active:hover {
+  color: var(--cirun-links-dark);
+}
+
+// Light/dark toggle: neutral icon, subtle hover fill
+.navbar__items--right [class*="colorModeToggle"] { order: 1; }
+
+[class*="colorModeToggle"] button {
+  color: var(--ifm-color-content-secondary);
+  &:hover {
+    background-color: var(--cirun-hover-fill);
+    color: var(--ifm-color-content);
   }
 }
 
@@ -162,9 +164,7 @@ html[data-theme="dark"] .header-github-link:before {
 }
 
 // Order: [Search] [GitHub] [Get Started]
-.navbar__items--right .navbar__search,
-.navbar__items--right .DocSearch,
-.navbar__items--right [class*="searchBox_"] { order: 0; }
+.navbar__items--right .navbar__search { order: 0; }
 .navbar__items--right .header-github-link { order: 1; }
 .navbar__items--right .navbar-cta { order: 2; }
 
@@ -177,11 +177,11 @@ html[data-theme="dark"] .header-github-link:before {
   align-items: center;
   gap: 0.35rem;
   background-color: transparent;
-  color: var(--cirun-blue-gray-11) !important;
+  color: var(--ifm-color-content) !important;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.4rem 0.85rem !important;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--cirun-gray-300);
   border-radius: 999px;
   margin-left: 0.25rem;
   height: 36px;
@@ -200,14 +200,25 @@ html[data-theme="dark"] .header-github-link:before {
     content: "";
     width: 14px;
     height: 14px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f1f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E");
-    background-size: contain;
-    background-repeat: no-repeat;
+    --cirun-cta-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E");
+    -webkit-mask-image: var(--cirun-cta-arrow);
+    mask-image: var(--cirun-cta-arrow);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    background-color: currentColor;
   }
+}
 
-  &:hover::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E");
-  }
+[data-theme="dark"] .navbar-cta {
+  color: var(--cirun-gray-50) !important;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="dark"] .navbar-cta:hover,
+.navbar-cta:hover {
+  color: #fff !important;
 }
 
 // ==============================================================================
@@ -217,7 +228,7 @@ html[data-theme="dark"] .header-github-link:before {
 div[class^="announcementBar_"] {
   font-weight: 500;
   height: 70px;
-  background-color: var(--cirun-blue-gray-11);
+  background-color: var(--cirun-gray-50);
   border-bottom: 2px solid var(--secondary-cirun);
 }
 
@@ -256,6 +267,12 @@ div[class^="announcementBarContent_"] {
 
   .navbar__items--right {
     gap: 0.25rem;
+  }
+
+  // Docusaurus pins the search container absolutely here, on top of the CTA
+  .navbar__items--right [class*="navbarSearchContainer"] {
+    position: static;
+    padding: 0;
   }
 
 }

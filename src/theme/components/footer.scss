@@ -3,17 +3,12 @@
 // ==============================================================================
 
 .footer {
-  background-color: transparent;
+  background-color: var(--cirun-frame-bg);
   color: var(--ifm-color-content-secondary);
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+  border-top: 1px solid var(--cirun-border);
   padding: 0.9rem var(--ifm-navbar-padding-horizontal, 24px);
   font-weight: 400;
   font-size: 0.85rem;
-}
-
-[data-theme="dark"] .footer {
-  background-color: transparent;
-  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 // Layout: logo flush left, links right (one row, full viewport width)
@@ -117,7 +112,7 @@
 }
 
 [data-theme="dark"] .footer__link-item {
-  color: var(--cirun-blue-gray-8);
+  color: var(--cirun-gray-400);
 
   &:hover {
     color: var(--cirun-blue-9);
@@ -137,7 +132,7 @@
 }
 
 [data-theme="dark"] .footer__copyright {
-  color: var(--cirun-blue-gray-7);
+  color: var(--cirun-gray-400);
 }
 
 // Hide external-link icon
@@ -186,7 +181,7 @@
     content: "";
     width: 18px;
     height: 18px;
-    background-color: var(--cirun-blue-gray-7);
+    background-color: var(--ifm-color-content-secondary);
     -webkit-mask-size: contain;
     mask-size: contain;
     -webkit-mask-repeat: no-repeat;
@@ -197,7 +192,7 @@
   }
 
   &:hover::before {
-    background-color: var(--cirun-blue-9);
+    background-color: var(--ifm-color-primary);
   }
 }
 

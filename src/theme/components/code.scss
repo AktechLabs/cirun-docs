@@ -10,109 +10,6 @@
   border-radius: 8px;
 }
 
-// Better YAML syntax highlighting
-.token.key,
-.token.atrule {
-  color: #e06c75 !important; // Red for keys and YAML keys
-  font-weight: 600;
-}
-
-.token.string,
-.token.attr-value {
-  color: #98c379 !important; // Green for strings and values
-}
-
-.token.number {
-  color: #d19a66 !important; // Orange for numbers
-  font-weight: 500;
-}
-
-.token.boolean,
-.token.null {
-  color: #56b6c2 !important; // Cyan for booleans and null
-  font-weight: 500;
-}
-
-.token.comment {
-  color: #5c6370 !important; // Gray for comments
-  font-style: italic;
-}
-
-.token.punctuation {
-  color: #abb2bf !important; // Light gray for punctuation
-}
-
-.token.tag {
-  color: #e06c75 !important; // Red for tags
-}
-
-.token.attr-name {
-  color: #e06c75 !important; // Red for attribute names
-}
-
-// YAML specific tokens
-.language-yaml .token.key {
-  color: #e06c75 !important;
-  font-weight: 600;
-}
-
-.language-yaml .token.scalar {
-  color: #98c379 !important;
-}
-
-.language-yaml .token.important {
-  color: #d19a66 !important;
-  font-weight: 600;
-}
-
-// Bash/shell highlighting
-.language-bash .token.function {
-  color: #61afef !important;
-}
-
-.language-bash .token.parameter {
-  color: #e06c75 !important;
-}
-
-// Dark theme overrides
-[data-theme="dark"] {
-  .token.key {
-    color: #e06c75 !important;
-  }
-
-  .token.string {
-    color: #98c379 !important;
-  }
-
-  .token.number {
-    color: #d19a66 !important;
-  }
-
-  .token.boolean {
-    color: #56b6c2 !important;
-  }
-
-  .token.comment {
-    color: #7f848e !important;
-  }
-
-  .token.punctuation {
-    color: #abb2bf !important;
-  }
-
-  .token.tag {
-    color: #e06c75 !important;
-  }
-
-  .token.attr-name {
-    color: #e06c75 !important;
-  }
-
-  .token.attr-value {
-    color: #98c379 !important;
-  }
-}
-
 // Improve inline code
 code:not(.prism-code code) {
   font-family: var(--global-block-family-code) !important;
@@ -127,12 +24,8 @@ code:not(.prism-code code) {
   margin: 1.5rem 0;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--ifm-color-emphasis-200);
+  border: 1px solid var(--cirun-border);
   box-shadow: none;
-}
-
-[data-theme="dark"] .theme-code-block {
-  border-color: rgba(255, 255, 255, 0.08);
 }
 
 // Improve copy button

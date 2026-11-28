@@ -70,7 +70,7 @@
 
 [data-theme="dark"] {
   .admonition {
-    color: var(--cirun-blue-gray-0);
+    color: var(--cirun-gray-950);
     code {
       background-color: var(--ifm-hover-overlay) !important;
       color: var(--ifm-color-black) !important;
@@ -79,7 +79,7 @@
   .admonition h5,
   .admonition:not(.alert) h5 {
     margin-top: 0;
-    color: var(--cirun-blue-gray-0);
+    color: var(--cirun-gray-950);
   }
   .admonition a {
     color: var(--cirun-gray-blue-0);
@@ -113,7 +113,7 @@
 .pagination-nav__link {
   text-decoration: none;
   &:hover {
-    border: 1px solid var(--cirun-blue-gray-9);
+    border: 1px solid var(--cirun-gray-300);
     border-bottom: 2px solid var(--ifm-color-primary);
   }
 }
