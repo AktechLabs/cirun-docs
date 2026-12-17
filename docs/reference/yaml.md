@@ -189,7 +189,7 @@ machine_image: ubuntu-20-04-x64
 
 #### Azure
 
-Azure supports three distinct formats for specifying machine images:
+Azure supports these formats for specifying machine images:
 
 **1. URN String Format (Marketplace/Platform Images)**
 
@@ -292,6 +292,31 @@ runners:
       storageProfile:
         osDisk:
           diskSizeGB: 512
+```
+
+**4. Community Gallery Images**
+
+Images shared publicly in an Azure community gallery, usable from any subscription.
+
+**Syntax:** `/CommunityGalleries/{publicGalleryName}/Images/{imageName}/Versions/{version or latest}`
+
+```yml
+    machine_image: "/CommunityGalleries/your-public-gallery-name/Images/your-image/Versions/latest"
+```
+
+**5. cirun Ubuntu 24.04 images (Linux)**
+
+`cirun-ubuntu-24.04-x64` and `cirun-ubuntu-24.04-arm64` are cirun's public Ubuntu 24.04 runner images: build tools, Docker with buildx and the GitHub Actions runner come pre-installed, so jobs skip those installs. cirun picks the newest version available in the runner's region (eastus, eastus2, westus2, centralus, westeurope, northeurope); in other regions the runner uses Canonical Ubuntu 24.04. The images support Gen2 sizes with NVMe disks, such as `Standard_F4as_v7` and `Standard_D4ps_v7`.
+
+```yml
+runners:
+  - name: azure-ubuntu
+    cloud: azure
+    region: eastus2
+    instance_type: Standard_F4as_v7
+    machine_image: cirun-ubuntu-24.04-x64
+    labels:
+      - cirun-azure-ubuntu
 ```
 
 **Discovering Images with Azure CLI**
