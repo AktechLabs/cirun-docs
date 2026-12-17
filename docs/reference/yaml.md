@@ -453,6 +453,37 @@ for details and pricing.
 
 See [AWS docs: CPU options for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html) for the values each instance type supports.
 
+#### Placement, subnet and network interfaces for AWS
+
+These keys are passed to EC2's `RunInstances` with EC2's own field names, spelled exactly as EC2 spells them, at every level:
+
+```yml
+    extra_config:
+      Placement:
+        AvailabilityZone: eu-west-1c
+        Tenancy: default
+      SubnetId: subnet-0123456789abcdef0
+```
+
+To set the network interface yourself, give `NetworkInterfaces` instead of `SubnetId`:
+
+```yml
+    extra_config:
+      NetworkInterfaces:
+        - DeviceIndex: 0
+          SubnetId: subnet-0123456789abcdef0
+          AssociatePublicIpAddress: true
+          Groups:
+            - sg-0123456789abcdef0
+```
+
+- `Placement` takes any field of EC2's [Placement](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Placement.html), for example `AvailabilityZone`, `Tenancy`, `GroupName` or `HostId`.
+- A top-level `AvailabilityZone` is accepted too and is sent as `Placement.AvailabilityZone`.
+- `SubnetId` and `NetworkInterfaces` cannot be used together: give the subnet in the interface.
+- `NetworkInterfaces` needs exactly one interface with `DeviceIndex: 0`. EC2 creates the interfaces for each runner, so an existing interface (`NetworkInterfaceId`) or a fixed private address cannot be given: it could serve only one runner at a time.
+- Cirun adds its own security group to the primary interface (EC2 refuses instance-level security groups beside network interfaces).
+- A runner with any of these keys is launched only where they say: it is not moved to another zone when EC2 has no capacity.
+
 ### GCP Extra Configuration
 
 #### Custom Disk Size for GCP
@@ -703,6 +734,47 @@ Overrides the default runner installation path on Windows.
     extra_config:
       runner_path: "C:\\r"
 ```
+
+#### Job folder in RAM (Linux)
+
+`workspace_tmpfs` puts the GitHub Actions job folder (the runner's `_work` folder, where checkouts and build outputs go) on a tmpfs in RAM. Docker's data and the rest of the disk are untouched.
+
+```yml
+    extra_config:
+      workspace_tmpfs: true
+      workspace_tmpfs_size: 8G   # optional, default 50% of RAM
+```
+
+- `workspace_tmpfs_size` takes a whole number with a `k`, `m` or `g` suffix (e.g. `8G`) or 1-99% of RAM (e.g. `50%`).
+- Files that fill 2 MiB are backed by huge pages (`huge=within_size`); small files keep normal pages and use no extra memory.
+- Supported on AWS, GCP and Azure, Linux runners only.
+- A job folder in RAM counts against the machine's memory, and runners have no swap: leave room for the job itself.
+
+#### Docker's data in RAM (Linux)
+
+`docker_tmpfs` puts Docker's and containerd's state (`/var/lib/docker`, `/var/lib/containerd`: image layers, build cache and container filesystems) on a tmpfs in RAM.
+
+```yml
+    extra_config:
+      docker_tmpfs: true
+      docker_tmpfs_size: 8G   # optional, default 40% of RAM
+```
+
+- `docker_tmpfs_size` takes the same values as `workspace_tmpfs_size`.
+- With both options sized as a share of RAM, together they may take at most 90% of it.
+- Supported on AWS, GCP and Azure, Linux runners only.
+- Large images or many layers fill RAM quickly: size it for your builds.
+
+#### Transparent huge pages (Linux)
+
+`transparent_hugepage` sets the kernel's transparent huge page mode before the runner starts. Unset, the image's own mode is kept (`madvise` on Ubuntu).
+
+```yml
+    extra_config:
+      transparent_hugepage: always   # always, madvise or never
+```
+
+`always` backs large memory allocations with 2 MiB pages without the program asking for them, which speeds up memory-heavy work such as type checkers, compilers and builds. Supported on AWS, GCP and Azure, Linux runners only.
 
 #### Environment Variables
 
