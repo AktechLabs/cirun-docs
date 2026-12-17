@@ -440,6 +440,19 @@ useful for CI runners that hit cold blocks early in a job.
 See [AWS docs — Initialize Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html)
 for details and pricing.
 
+#### CPU options for AWS
+
+`CpuOptions` sets the number of CPU cores and threads per core the instance starts with, for example 4 full cores of an 8-vCPU instance type. AWS bills the full instance type whatever you set.
+
+```yml
+    extra_config:
+      CpuOptions:
+        CoreCount: 4
+        ThreadsPerCore: 1
+```
+
+See [AWS docs: CPU options for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-optimize-cpu.html) for the values each instance type supports.
+
 ### GCP Extra Configuration
 
 #### Custom Disk Size for GCP
@@ -578,6 +591,33 @@ By default, Azure runners are provisioned without a public IP — outbound traff
 ```yml
     extra_config:
       enable_public_ip: true
+```
+
+#### Ephemeral OS disk for Azure
+
+To build the OS disk on the VM host's local disk (much faster disk writes). The VM size must have a local disk, for example `Standard_F4ads_v7`; `placement` is `NvmeDisk`, `ResourceDisk` or `CacheDisk`. Specialized images are not supported. A spot runner with an ephemeral OS disk is deleted, not deallocated, when Azure evicts it.
+
+```yml
+    extra_config:
+      storageProfile:
+        osDisk:
+          diffDiskSettings:
+            option: Local
+            placement: NvmeDisk
+```
+
+See [Azure docs: Ephemeral OS disks](https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks) for the sizes that support each placement.
+
+#### Accelerated networking for Azure
+
+To turn on accelerated networking for the runner's network interface:
+
+```yml
+    extra_config:
+      networkProfile:
+        networkInterfaceConfigurations:
+          - properties:
+              enableAcceleratedNetworking: true
 ```
 
 ### Vast.ai Extra Configuration
