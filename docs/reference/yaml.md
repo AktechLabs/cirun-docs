@@ -595,7 +595,7 @@ By default, Azure runners are provisioned without a public IP — outbound traff
 
 #### Ephemeral OS disk for Azure
 
-To build the OS disk on the VM host's local disk instead of a managed disk (faster disk writes, no OS disk charge). The VM size must have a local disk, for example `Standard_F4ads_v7`; `placement` is `NvmeDisk`, `ResourceDisk` or `CacheDisk`. A spot runner with an ephemeral OS disk is deleted, not deallocated, when Azure evicts it.
+To build the OS disk on the VM host's local disk (much faster disk writes). The VM size must have a local disk, for example `Standard_F4ads_v7`; `placement` is `NvmeDisk`, `ResourceDisk` or `CacheDisk`. Specialized images are not supported. A spot runner with an ephemeral OS disk is deleted, not deallocated, when Azure evicts it.
 
 ```yml
     extra_config:
