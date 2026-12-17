@@ -676,6 +676,17 @@ To turn on accelerated networking for the runner's network interface:
               enableAcceleratedNetworking: true
 ```
 
+#### Provision Windows runners from user data for Azure
+
+cirun puts each Azure runner's provisioning script in the VM's user data. With `provision_via: user_data`, cirun does not send the script with Run Command: your Windows image runs it itself, for example from a scheduled task that starts at boot as `SYSTEM`, reads the user data from the instance metadata service (`http://169.254.169.254/metadata/instance/compute/userData?api-version=2021-01-01&format=text`, header `Metadata: true`), decodes it from base64 and runs it. The script starts while Windows is still booting, and the image needs no cirun API token.
+
+```yml
+    extra_config:
+      provision_via: user_data
+```
+
+See [Azure docs: User data](https://learn.microsoft.com/en-us/azure/virtual-machines/user-data).
+
 ### Vast.ai Extra Configuration
 
 #### Disk Space
