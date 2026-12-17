@@ -580,6 +580,15 @@ By default, Azure runners are provisioned without a public IP — outbound traff
       enable_public_ip: true
 ```
 
+#### Run the provisioning script from the VM's user data (Windows)
+
+cirun puts each Azure runner's provisioning script in the VM's [user data](https://learn.microsoft.com/azure/virtual-machines/user-data). With `provision_via: user_data`, cirun does not send the script with Run Command; your image runs it itself, for example with a scheduled task that starts at boot as `SYSTEM`, reads the user data from the instance metadata service (`http://169.254.169.254/metadata/instance/compute/userData?api-version=2021-01-01&format=text`, header `Metadata: true`), decodes it from base64 and runs it. The script starts while Windows is still booting instead of after the Azure VM agent has installed Run Command, and the image needs no cirun API token.
+
+```yml
+    extra_config:
+      provision_via: user_data
+```
+
 ### Vast.ai Extra Configuration
 
 #### Disk Space
