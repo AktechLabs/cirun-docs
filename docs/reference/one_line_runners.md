@@ -83,9 +83,28 @@ To choose the region, image, GPU or any other setting, use a [`.cirun.yml`](yaml
 GCP `c4a` and `n4a` instance types cannot be launched from a label yet.
 :::
 
+## Runners without a `.cirun.yml`
+
+When your repository has no `.cirun.yml`, your organization has no `.cirun.global.yml` and you have
+connected AWS, any label that starts with `cirun` gets a runner on your AWS account:
+
+| Label | Machine |
+|---|---|
+| contains `arm64`, e.g. `cirun-arm64` | `c9gd.2xlarge`, falling back to `c9g.2xlarge`, limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder in RAM |
+| any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), cirun's Ubuntu 24.04 x64 image, job folder in RAM |
+
+Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
+100 GB gp3 disk (16000 IOPS, 2000 MiB/s), [cirun's cache](../caching/index.md) with the Docker
+builder state kept between jobs, and the job folder at `/w`.
+
+```yml
+  runs-on: "cirun-x64--${{ github.run_id }}"
+```
+
 ## Predefined labels
 
-These labels launch a predefined runner when your repository has no `.cirun.yml`:
+If you have not connected AWS, these labels launch a predefined runner when your repository has no
+`.cirun.yml`:
 
 | Label | Machine |
 |---|---|
