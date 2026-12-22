@@ -90,8 +90,12 @@ connected AWS, any label that starts with `cirun` gets a runner on your AWS acco
 
 | Label | Machine |
 |---|---|
-| contains `arm64`, e.g. `cirun-arm64` | `c9gd.2xlarge`, falling back to `c9g.2xlarge`, limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder in RAM |
-| any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), cirun's Ubuntu 24.04 x64 image, job folder in RAM |
+| contains `arm64`, e.g. `cirun-arm64` | `c9gd.2xlarge`, falling back to `c9g.2xlarge`, limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder and Docker's data on the local NVMe disk (on the root disk for `c9g.2xlarge`) |
+| any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), cirun's Ubuntu 24.04 x64 image, job folder and Docker's data on the root disk |
+
+Nothing is kept in RAM, so a job can write more than the machine's memory. To put the job folder or
+Docker's data in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-folder-in-ram-linux) or
+[`docker_tmpfs`](yaml.md#dockers-data-in-ram-linux).
 
 Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
 100 GB gp3 disk (16000 IOPS, 2000 MiB/s), [cirun's cache](../caching/index.md) with the Docker
