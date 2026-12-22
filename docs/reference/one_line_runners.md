@@ -99,7 +99,10 @@ Docker's data in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-fo
 
 Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
 100 GB gp3 disk (16000 IOPS, 2000 MiB/s), [cirun's cache](../caching/index.md) with the Docker
-builder state kept between jobs, and the job folder at `/w`.
+builder state kept between jobs, and the job folder at `/home/runnerx/x/w` (`$GITHUB_WORKSPACE` is
+`/home/runnerx/x/w/<repo>/<repo>`). It is shorter than a runner's usual
+`/home/runnerx/actions-runner/_work`, so tools that handle every file by its path run faster, and at the same
+depth, so caches of paths outside the workspace (for example `~/.cache`) restore as they were saved.
 
 ```yml
   runs-on: "cirun-x64--${{ github.run_id }}"
