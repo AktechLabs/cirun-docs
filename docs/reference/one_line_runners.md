@@ -93,8 +93,15 @@ connected AWS, any label that starts with `cirun` gets a runner on your AWS acco
 | contains `arm64`, e.g. `cirun-arm64` | `c9gd.2xlarge`, falling back to `c9g.2xlarge`, limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder and Docker's data on the local NVMe disk (on the root disk for `c9g.2xlarge`) |
 | any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), cirun's Ubuntu 24.04 x64 image, job folder and Docker's data on the root disk |
 
-Nothing is kept in RAM, so a job can write more than the machine's memory. To put the job folder or
-Docker's data in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-folder-in-ram-linux) or
+Nothing is kept in RAM, so a job can write more than the machine's memory.
+
+To put the job folder and Docker's data in RAM, end the label with `-ram`, e.g. `cirun-x64-ram` or
+`cirun-arm64-ram`: the same runner, with the job folder on a tmpfs of half the machine's memory (about 8 GB)
+and Docker's data (images, containers and build cache) on one of 40% (about 6 GB). Small-file work,
+`fsync` and image layers then run at memory speed, but what a job writes there counts against the memory
+it has. A job that writes more than that fails with "No space left on device", and its later steps
+cannot start either, since the runner keeps each step's script in the job folder. For other sizes, or only
+one of the two in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-folder-in-ram-linux) and
 [`docker_tmpfs`](yaml.md#dockers-data-in-ram-linux).
 
 Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
@@ -106,6 +113,7 @@ depth, so caches of paths outside the workspace (for example `~/.cache`) restore
 
 ```yml
   runs-on: "cirun-x64--${{ github.run_id }}"
+  # with the job folder and Docker in RAM: runs-on: "cirun-x64-ram--${{ github.run_id }}"
 ```
 
 ## Predefined labels
