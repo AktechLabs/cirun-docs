@@ -105,7 +105,7 @@ one of the two in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-f
 [`docker_tmpfs`](yaml.md#dockers-data-in-ram-linux).
 
 Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
-100 GB gp3 disk (6000 IOPS, 500 MiB/s; 3000 IOPS and 125 MiB/s for `-ram` labels, whose job folder and Docker's data are in RAM), [cirun's cache](../caching/index.md) with the Docker
+100 GB gp3 disk at 6000 IOPS and 500 MiB/s (`-ram` labels, whose job folder and Docker's data are in RAM, get 30 GB at 3000 IOPS and 125 MiB/s), [cirun's cache](../caching/index.md) with the Docker
 builder state kept between jobs, and the job folder at `/home/runnerx/x/w` (`$GITHUB_WORKSPACE` is
 `/home/runnerx/x/w/<repo>/<repo>`). It is shorter than a runner's usual
 `/home/runnerx/actions-runner/_work`, so tools that handle every file by its path run faster, and at the same

@@ -51,11 +51,11 @@ AWS_VPC_JSON = (
     + AWS_REGION + "/index.json"
 )
 
-# cirun's root disks: 100 GB gp3, at 6000 IOPS / 500 MiB/s, or 3000 / 125
-# for -ram labels. A one-line label without a disk option gets 75 GB gp3
+# cirun's root disks: 100 GB gp3 at 6000 IOPS / 500 MiB/s, or 30 GB at
+# 3000 / 125 for -ram labels. A one-line label without a disk option gets 75 GB gp3
 # at gp3's included 3000 IOPS / 125 MiB/s.
 DISK_DEFAULT = (100, 6000, 500)
-DISK_RAM = (100, 3000, 125)
+DISK_RAM = (30, 3000, 125)
 DISK_LABEL = (75, 3000, 125)
 
 # (label, instance type, architecture, disk)
@@ -344,7 +344,7 @@ def main():
     saving = aws_gp3_hourly(gp3, DISK_DEFAULT) - aws_gp3_hourly(gp3, DISK_LABEL)
     print(
         f"\ngp3 per hour: 100 GB 6000/500 ${aws_gp3_hourly(gp3, DISK_DEFAULT):.6f}, "
-        f"100 GB 3000/125 ${aws_gp3_hourly(gp3, DISK_RAM):.6f}, "
+        f"30 GB 3000/125 ${aws_gp3_hourly(gp3, DISK_RAM):.6f}, "
         f"75 GB 3000/125 ${aws_gp3_hourly(gp3, DISK_LABEL):.6f} "
         f"({per_minute(saving)} per minute less than 100 GB 6000/500); public IPv4 ${ipv4}/hour"
     )
