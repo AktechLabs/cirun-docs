@@ -90,8 +90,8 @@ connected AWS, any label that starts with `cirun` gets a runner on your AWS acco
 
 | Label | Machine |
 |---|---|
-| contains `arm64`, e.g. `cirun-arm64` | `c9gd.2xlarge`, falling back to `c9g.2xlarge`, limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder and Docker's data on the local NVMe disk (on the root disk for `c9g.2xlarge`) |
-| any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), cirun's Ubuntu 24.04 x64 image, job folder and Docker's data on the root disk |
+| contains `arm64`, e.g. `cirun-arm64` | `m9g.xlarge` (4 vCPU, 16 GB), falling back to `c9gd.2xlarge` and `c9g.2xlarge` limited to 4 cores (16 GB), cirun's Ubuntu 24.04 arm64 image, job folder and Docker's data on the root disk (on the local NVMe disk for `c9gd.2xlarge`) |
+| any other, e.g. `cirun-x64` | `m8azn.xlarge` (4 vCPU, 16 GB), falling back to `m8azn.3xlarge` limited to 4 cores, cirun's Ubuntu 24.04 x64 image, job folder and Docker's data on the root disk |
 
 Nothing is kept in RAM, so a job can write more than the machine's memory.
 
@@ -105,7 +105,7 @@ one of the two in RAM, use a `.cirun.yml` with [`workspace_tmpfs`](yaml.md#job-f
 [`docker_tmpfs`](yaml.md#dockers-data-in-ram-linux).
 
 Both are spot instances in `us-east-1`, then `us-east-2`, falling back to on-demand. They have a
-100 GB gp3 disk (16000 IOPS, 2000 MiB/s), [cirun's cache](../caching/index.md) with the Docker
+100 GB gp3 disk (6000 IOPS, 500 MiB/s; 3000 IOPS and 125 MiB/s for `-ram` labels, whose job folder and Docker's data are in RAM), [cirun's cache](../caching/index.md) with the Docker
 builder state kept between jobs, and the job folder at `/home/runnerx/x/w` (`$GITHUB_WORKSPACE` is
 `/home/runnerx/x/w/<repo>/<repo>`). It is shorter than a runner's usual
 `/home/runnerx/actions-runner/_work`, so tools that handle every file by its path run faster, and at the same
