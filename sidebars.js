@@ -40,6 +40,7 @@ module.exports = {
       "reference/organization-runner-configuration",
       "reference/access-control",
       "reference/idle-runners",
+      "reference/runner-cost",
     ]),
     section("Cloud", "cloud", [
       { type: "doc", id: "cloud/index", label: "Overview" },
