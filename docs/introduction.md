@@ -9,7 +9,7 @@ keywords: [Cirun, Github Actions, Cirun cloud, Cloud Authentication]
 
 Cirun is a managed self-hosted runner platform for GitHub Actions that lets you:
 
-- **Run jobs on your own cloud** — bring AWS, GCP, Azure, Hetzner, DigitalOcean, Oracle, OpenStack, or Vast.ai credentials.
+- **Run jobs on your own cloud** — bring AWS, GCP, Azure, DigitalOcean, Oracle, OpenStack, or Vast.ai credentials.
 - **Pay your cloud, not the runner provider** — runners are cheaper than GitHub-hosted, especially at scale.
 - **Pick any machine** — GPUs, ARM64, big-RAM, custom images. Per-job, no fleet to manage.
 - **Cache GitHub Actions** without size limits — backed by your own S3 bucket.
