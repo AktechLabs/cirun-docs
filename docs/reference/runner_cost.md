@@ -10,7 +10,7 @@ keywords: [Cirun, cost, price, spot, on-demand, AWS, GCP, Azure]
 cirun runs your runners in your own cloud account, and your cloud bills you for them directly.
 cirun's plan fee is separate, see [cirun pricing](https://cirun.io/pricing).
 
-The tables below show what one Linux runner costs per minute in US dollars, **as of 2026-12-24**.
+The tables below show what one Linux runner costs per minute in US dollars, **as of 2026-12-28**.
 Each price includes the instance, its root disk and, where the cloud charges for one, its public
 IPv4 address. It does not include data transfer, cache storage or taxes. Spot prices move, so check
 your cloud's page before you rely on a spot figure.
@@ -46,13 +46,13 @@ fallback type to 4 cores, but AWS bills the full instance type.
 
 | Label | Instance type | vCPU / memory | Architecture | Spot per minute | On-demand per minute |
 |---|---|---|---|---|---|
-| `cirun-x64` | `m8azn.xlarge` | 4 / 16 GiB | x64 | $0.004019 | $0.007833 |
-| `cirun-x64-ram` | `m8azn.xlarge` | 4 / 16 GiB | x64 | $0.003207 | $0.007020 |
-| `cirun-arm64` | `m9g.xlarge` | 4 / 16 GiB | arm64 | $0.002605 | $0.004212 |
-| `cirun-arm64-ram` | `m9g.xlarge` | 4 / 16 GiB | arm64 | $0.001793 | $0.003399 |
-| `cirun-x64` fallback | `m8azn.3xlarge` | 12 / 48 GiB | x64 | $0.008413 | $0.021597 |
-| `cirun-arm64` fallback | `c9gd.2xlarge` | 8 / 16 GiB | arm64 | $0.003577 | $0.008071 |
-| `cirun-arm64` fallback | `c9g.2xlarge` | 8 / 16 GiB | arm64 | $0.002861 | $0.006747 |
+| `cirun-x64` | `m8azn.xlarge` | 4 / 16 GiB | x64 | $0.004149 | $0.007833 |
+| `cirun-x64-ram` | `m8azn.xlarge` | 4 / 16 GiB | x64 | $0.003336 | $0.007020 |
+| `cirun-arm64` | `m9g.xlarge` | 4 / 16 GiB | arm64 | $0.002557 | $0.004212 |
+| `cirun-arm64-ram` | `m9g.xlarge` | 4 / 16 GiB | arm64 | $0.001744 | $0.003399 |
+| `cirun-x64` fallback | `m8azn.3xlarge` | 12 / 48 GiB | x64 | $0.008526 | $0.021597 |
+| `cirun-arm64` fallback | `c9gd.2xlarge` | 8 / 16 GiB | arm64 | $0.003591 | $0.008071 |
+| `cirun-arm64` fallback | `c9g.2xlarge` | 8 / 16 GiB | arm64 | $0.003051 | $0.006747 |
 
 ### Other sizes
 
@@ -62,15 +62,15 @@ without a disk option, such as `cirun/aws/m8i.large`, gets a 75 GB gp3 disk at 3
 
 | Instance type | vCPU / memory | Architecture | Spot per minute | On-demand per minute |
 |---|---|---|---|---|
-| `m8i.large` | 2 / 8 GiB | x64 | $0.001616 | $0.002715 |
-| `m8i.xlarge` | 4 / 16 GiB | x64 | $0.002473 | $0.004479 |
-| `m8i.2xlarge` | 8 / 32 GiB | x64 | $0.004092 | $0.008007 |
-| `m8i.4xlarge` | 16 / 64 GiB | x64 | $0.006561 | $0.015063 |
-| `m8i.8xlarge` | 32 / 128 GiB | x64 | $0.011904 | $0.029175 |
-| `m9g.large` | 2 / 8 GiB | arm64 | $0.001515 | $0.002582 |
-| `m9g.2xlarge` | 8 / 32 GiB | arm64 | $0.003526 | $0.007474 |
-| `m9g.4xlarge` | 16 / 64 GiB | arm64 | $0.006343 | $0.013996 |
-| `m9g.8xlarge` | 32 / 128 GiB | arm64 | $0.010440 | $0.027042 |
+| `m8i.large` | 2 / 8 GiB | x64 | $0.001657 | $0.002715 |
+| `m8i.xlarge` | 4 / 16 GiB | x64 | $0.002487 | $0.004479 |
+| `m8i.2xlarge` | 8 / 32 GiB | x64 | $0.004285 | $0.008007 |
+| `m8i.4xlarge` | 16 / 64 GiB | x64 | $0.006981 | $0.015063 |
+| `m8i.8xlarge` | 32 / 128 GiB | x64 | $0.012071 | $0.029175 |
+| `m9g.large` | 2 / 8 GiB | arm64 | $0.001561 | $0.002582 |
+| `m9g.2xlarge` | 8 / 32 GiB | arm64 | $0.003569 | $0.007474 |
+| `m9g.4xlarge` | 16 / 64 GiB | arm64 | $0.006019 | $0.013996 |
+| `m9g.8xlarge` | 32 / 128 GiB | arm64 | $0.011206 | $0.027042 |
 
 ## GCP
 
